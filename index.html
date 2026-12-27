@@ -41,6 +41,7 @@ a { color: inherit; }
 .header-inner { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; font-family: var(--heading); font-size: 24px; font-weight: 800; letter-spacing: -.055em; line-height: 1; }
 .brand-light { color: #89cff0; font-weight: 500; }
+.brand-logo { display: block; width: 34px; height: 34px; flex: none; }
 .brand-mark { display: inline-flex; align-items: flex-end; gap: 3px; width: 25px; height: 22px; transform: skewX(-22deg); margin-left: 3px; }
 .brand-mark i { width: 5px; border-radius: 1px; background: var(--teal); height: 9px; }
 .brand-mark i:nth-child(2) { height: 15px; }
@@ -50,6 +51,15 @@ a { color: inherit; }
 .arrow-up { position: relative; display: inline-block; width: 8px; height: 8px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; }
 .arrow-up::after { position: absolute; top: -1px; right: -1px; width: 9px; height: 1px; background: currentColor; transform: rotate(-45deg); transform-origin: top right; content: ""; }
 .header-link:hover { color: white; }
+.header-actions { display: flex; align-items: center; gap: 18px; }
+.waitlist-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 16px; border-radius: 8px; background: var(--teal); color: #003366; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.waitlist-button:hover { background: #ffffff; }
+.waitlist-button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.waitlist-cta { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.18); }
+.waitlist-cta p { margin: 0 0 10px; font-size: 13px; line-height: 1.45; color: #d7e3ee; }
+.waitlist-cta .waitlist-button { width: 100%; min-height: 44px; font-size: 14px; }
+@media (max-width: 540px) { .header-actions { gap: 10px; } .header-actions .header-link { display: none; } .waitlist-button { min-height: 34px; padding: 0 12px; font-size: 12px; } }
+
 .hero {
   color: white;
   background-color: #003366;
@@ -75,7 +85,7 @@ h1 span { color: #89cff0; }
 .plan-panel, .usage-panel { padding: 23px 24px 18px; }
 h2 { font-size: 23px; font-weight: 800; letter-spacing: -.038em; line-height: 1.23; }
 .section-copy { font-size: 13px; color: var(--muted); margin-top: 5px; }
-.plan-options { margin: 16px 0 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.plan-options { margin: 16px 0 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 .plan-option { display: block; position: relative; min-width: 0; cursor: pointer; }
 .plan-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .plan-card { display: grid; grid-template-columns: minmax(0, 1fr) 13px; column-gap: 4px; row-gap: 1px; align-items: baseline; min-height: 97px; padding: 11px 10px 9px; height: 100%; border: 1px solid #d9dfe6; border-radius: 9px; background: #fff; }
@@ -153,6 +163,7 @@ input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { margin: 0; 
 .net-row strong { font: 800 23px/1.1 var(--heading); color: var(--result-accent); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
 .break-even { background: #e6e9ed14; border: 1px solid #e6e9ed22; border-radius: 7px; display: flex; gap: 8px; align-items: center; padding: 9px 10px; color: #e6e9ed; font-size: 12px; line-height: 1.35; }
 .break-icon { color: var(--result-accent); font-size: 17px; line-height: 1; flex: 0 0 auto; }
+.per-week { font-size: 12px; font-weight: 500; color: #b9cbe0; letter-spacing: 0; margin-left: 2px; white-space: nowrap; }
 .estimate-note { display: flex; gap: 8px; align-items: flex-start; margin: 12px 8px 0; color: #4e6178; font-size: 12px; }
 .estimate-note span { flex: 0 0 auto; font-size: 15px; line-height: 1.25; }
 
@@ -299,6 +310,7 @@ h2 { letter-spacing: -.02em; }
 h1, h2, h3 { color: inherit; }
 .panel h2, .panel h3 { color: #003366; }
 @media (max-width: 540px) { h1 { font-size: clamp(38px, 10vw, 52px); } }
+.plan-option:last-child { grid-column: 1 / -1; }
 </style>
 
 </head>
@@ -306,11 +318,14 @@ h1, h2, h3 { color: inherit; }
   <a class="skip-link" href="#calculator">Skip to calculator</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="https://www.execfrontline.com/execfrontline-introduction">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <a class="brand" href="https://www.execfrontline.com/execfrontline-introduction" aria-label="ExecFrontline home">
+        <img class="brand-logo" src="data:image/png;base64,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" alt="" width="34" height="34">
         <span>Exec<span class="brand-light">Frontline</span></span>
       </a>
-      <a class="header-link" href="#methodology">How it works <span class="arrow-up" aria-hidden="true"></span></a>
+      <div class="header-actions">
+        <a class="header-link" href="#methodology">How it works <span class="arrow-up" aria-hidden="true"></span></a>
+        <a class="waitlist-button" href="https://typebot.co/execfrontline-validation" target="_blank" rel="noopener">Join the Waitlist</a>
+      </div>
     </div>
   </header>
 
@@ -335,16 +350,16 @@ h1, h2, h3 { color: inherit; }
           <div id="billing-field" class="preset-wrap billing-switch">
             <span class="preset-label" aria-hidden="true">Payment</span>
             <div class="presets" role="group" aria-label="Payment schedule" id="billing-options">
-              <button type="button" class="preset" data-billing="annual" aria-pressed="true">Annual</button>
+              <button type="button" class="preset" data-billing="annual" aria-pressed="true">Annual · one quarter free</button>
               <button type="button" class="preset" data-billing="quarterly" aria-pressed="false">Quarterly</button>
             </div>
           </div>
           <p class="offer-note" id="offer-note"></p>
           <div class="custom-fee" id="custom-fee-field" hidden>
-            <label for="custom-fee">Annual fee in euros</label>
+            <label for="custom-fee">Your annual fee in euros</label>
             <div class="money-input"><span aria-hidden="true">€</span><input type="number" id="custom-fee" min="0" max="100000" step="0.01" inputmode="decimal" aria-describedby="fee-note"></div>
           </div>
-          <p class="price-note" id="fee-note">Founding Member and 2028 fees await the 18 December decision. Use your confirmed total fee, including applicable tax, under Your confirmed offer.</p>
+          <p class="price-note" id="fee-note">The 2027 fees are proposals: the Founding Circle will take the decision. The private fee includes all taxes; the business fee excludes VAT and applies when a business, employer or fund receives the invoice. Paying annually costs three quarterly instalments, so one quarter is free. The fees for 2028 are still open: €675 (private, all taxes included) and €1,050 (business, excluding VAT) a year are proposed and will be decided in January 2027.</p>
         </section>
 
         <section class="panel usage-panel" aria-labelledby="usage-title">
@@ -370,7 +385,7 @@ h1, h2, h3 { color: inherit; }
           <div class="usage-columns" aria-hidden="true"><span>Membership benefit</span><span>Use per year</span><span>Annual value</span></div>
           <div id="benefits"></div>
           <div class="usage-footer">
-            <p>Count each activity once.</p>
+            <p>Count each activity once. From 2028, new membership tiers and services will be added as well. Other benefits are left out because they are hard to put a figure on: capturing new business, personal and career development, and testing a contract from the other side before you sign it.</p>
             <button class="text-button reset-button" type="button" id="reset"><span class="button-icon" data-icon="reset" aria-hidden="true"></span>Reset calculator</button>
           </div>
         </section>
@@ -399,6 +414,10 @@ h1, h2, h3 { color: inherit; }
           <p class="cost-detail" id="cost-detail" hidden></p>
           <div class="net-row"><span>Net annual value</span><strong id="net-total">—</strong></div>
           <div class="break-even"><span class="break-icon" data-icon="target" aria-hidden="true"></span><p id="break-even"></p></div>
+          <div class="waitlist-cta">
+            <p>Want your own contract or programme situation worked by peers who have solved it before?</p>
+            <a class="waitlist-button" href="https://typebot.co/execfrontline-validation" target="_blank" rel="noopener">Join the Waitlist <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </section>
         <p class="estimate-note"><span data-icon="info" aria-hidden="true"></span>Use what you would realistically pay for a comparable benefit. Set the value to €0 if you would use a free alternative.</p>
       </aside>
@@ -415,36 +434,36 @@ h1, h2, h3 { color: inherit; }
           </div>
           <div>
             <h3>Value compared with cost</h3>
-            <p>Subtract the total annual cost, including any extra Programmes, from the estimated value. Divide the difference by that cost and multiply by 100. The percentage compares your estimated benefit value with the fee. It leaves out your time and any commercial result, so treat it as a value-to-fee comparison. A zero cost gives a net value only.</p>
+            <p>Subtract the total annual cost from the estimated value. Divide the difference by that cost and multiply by 100. The percentage compares your estimated benefit value with the fee. It leaves out your time and any commercial result, so treat it as a value-to-fee comparison. A zero cost gives a net value only.</p>
           </div>
           <div>
             <h3>What to count</h3>
-            <p>Count each benefit once, and only when you received something useful. A Challenge counts when you get usable analysis or next steps; submitting a question is not enough. For 2028 membership, the Programme row covers its Sprint, course and online events, so leave those out of the other rows.</p>
+            <p>Count each benefit once, and only when you received something useful. A Challenge counts when you get usable analysis or next steps; submitting a question is not enough. For 2028 membership and your confirmed offer, the Programme row covers its Sprint, events and course material, so leave those out of the other rows.</p>
           </div>
         </div>
         <div class="model-notes">
-          <h3>Standard and cautious values</h3>
-          <p>The calculator opens with cautious values and light use, so the first result is a conservative one. The cautious starting values are network access €300 a year, Sprint €600, Programme €900, Live Challenge €100, expert sessions and webinars €30, archive results €20, and Task Force sessions €0 until you identify a specific benefit. The standard values are a more generous illustrative scenario. When estimated value falls short of the fee, the calculator shows a negative result.</p>
+          <h3>Cautious and standard values</h3>
+          <p>The calculator opens with cautious values and light use, and with the business fee, so the first result is the conservative one. Cautious values count only the benefits with a clear market comparison: network access €1,250 a year, Sprint €600, Programme €900 and expert sessions or webinars €50 each. The Entry Circle, the first live situation, Live Challenges, Task Force sessions and archive results start at €0 until you have used them and can name what they gave you. The standard values, one and a half times the cautious network value, are network access €1,875, Entry Circle €100, first live situation €100, Sprint €900, Programme €1,500, Live Challenge €100, Task Force session €100, expert session €100 and archive result €30. Light use counts the network, your Entry Circle, the first live situation, your Sprint or Programme, and two each of Live Challenges, Task Force sessions, expert sessions and archive results; regular use counts three of each, high use four. These are planning values set by ExecFrontline on 8 December 2026, and every one can be edited. When the estimated value falls short of the fee, the calculator shows a negative result.</p>
           <h3>What the peer network is worth to you</h3>
-          <p>The €300 cautious value equals €25 a month, or three hours a year saved in finding relevant expertise at €100 an hour. The €600 standard value equals €50 a month, or six such hours. Use your own hours and hourly cost. The value depends on reaching relevant people who respond, share candid experience and connect you across companies and functions. Admission screening on its own adds little. Set access to €0 if you would not pay for it.</p>
-          <p>The member mix is the practical reason. A supplier’s commercial director, a customer-side procurement lead and a sustainment manager can each show a different consequence of the same contractual decision. The €600 holds when you can reach those perspectives and use them.</p>
-          <h3>Useful peer introductions</h3>
-          <p>A useful introduction has three parts: a member connects you with someone who has relevant experience, you both agree to talk, and the conversation helps with a specific need. For example, an SME founder meets a procurement peer who explains a prime’s onboarding process, or a programme leader meets a sustainment specialist who has dealt with a similar supplier problem.</p>
-          <p>Count one completed, relevant conversation per new connection. A directory entry, an accepted connection request or a repeat chat with the same person does not count. The starting value is €0 because network access already covers most of this benefit. Enter a value only for a distinct gain beyond access, such as the time or cost of finding the same help elsewhere. Commercial wins and revenue from a connection stay outside this estimate.</p>
+          <p>The network is the hub of the community and the basis for every other benefit. The €1,250 cautious value equals about €104 a month, and the €1,875 standard value about €156 a month, for the time you would otherwise spend finding relevant expertise and the introductions that come with it. Use your own hours and hourly cost. The value depends on reaching relevant people who respond, share candid experience and connect you across companies and functions. Admission screening on its own adds little. Set access to €0 if you would not pay for it.</p>
+          <p>The member mix is the practical reason. A supplier’s commercial director, a customer-side procurement lead and a sustainment manager can each show a different consequence of the same contractual decision. The €1,875 holds when you can reach those perspectives and use them.</p>
+          <p>Peer introductions are part of the network value. A useful introduction has three parts: a relevant member connects you with a peer who has experience of your specific problem, you both agree to talk, and you have a substantive conversation. For example, an SME founder meets a procurement peer who explains a prime’s onboarding process. A directory entry or an accepted connection request does not count, and commercial wins from a connection stay outside this estimate.</p>
           <h3>How the other starting values were set</h3>
           <ul>
-            <li><strong>Sprint, €600 cautious or €900 standard:</strong> nine hours of facilitated work on members’ own cases, or about €67 and €100 an hour. Both sit below published prices for two-day specialist contract courses. One Sprint is included in the Founding Member fee.</li>
-            <li><strong>Programme, €900 cautious or €1,500 standard:</strong> built from its parts: a Sprint (€600 or €900), a course (€200 or €400, in line with published online contract courses) and online events (€100 or €200). One Programme is included in 2028 membership; extra Programmes cost €900 each, up to four a year.</li>
-            <li><strong>Live Challenge, €100 cautious or €150 standard:</strong> well below the average fee for a one-hour professional coaching session. A peer response is narrower than a contracted coach, so count it only when you receive a useful result.</li>
-            <li><strong>Task Force, €0 cautious or €100 standard a session:</strong> count learning, feedback or a usable result you receive. Your own contribution to building a method is time you give, so it carries no value here.</li>
-            <li><strong>Expert session, €30 cautious or €60 standard:</strong> in line with published prices for a paid 90-minute professional session. Many association webinars are free, so use less for a general briefing or a recording.</li>
-            <li><strong>Archive result, €20 cautious or €40 standard:</strong> about 15 or 30 minutes saved at €80 an hour. Generic templates are cheap; the value lies in time saved on your own problem.</li>
+            <li><strong>Sprint, €600 cautious or €900 standard:</strong> nine hours of facilitated work on members’ own cases, or about €67 and €100 an hour. You share the room with up to 25 members, so it is valued against published prices for two-day specialist contract courses, not against one-to-one expert time. Your entry Sprint is included in both Founding Member fees.</li>
+            <li><strong>Programme (Sprint, Course, Event), €900 cautious or €1,500 standard:</strong> a Sprint (€600 or €900) plus the course material and online events of the same subject, which add €300 or €600. One Programme is included in 2028 membership and in your confirmed offer.</li>
+            <li><strong>Live Challenge, €0 cautious or €100 standard:</strong> a focused peer response to one live problem. For comparison, the average one-hour coaching session cost $244 in 2022 (ICF 2023 Global Coaching Study); a peer response is narrower than a coaching hour. Count it only when you receive a useful result.</li>
+            <li><strong>Task Force, €0 cautious or €100 standard a session:</strong> Task Forces are created during the year, also at members’ request. Count a session only for learning, feedback or a usable result you take away; the time you give to building a method is not counted.</li>
+            <li><strong>Expert session, €50 cautious or €100 standard:</strong> the same value as an event inside a Programme. The cautious value is close to what NCMA charges for a 90-minute live virtual session ($55 for members, $69 for non-members); many association webinars are free to members, so use less for a general briefing or a recording.</li>
+            <li><strong>Entry Circle, €0 cautious or €100 standard a year:</strong> your own private group, always with its own space in ExecFrontline, kept for as long as you stay a member. Count it only if you use the group.</li>
+            <li><strong>First live situation, €0 cautious or €100 standard:</strong> the founder reads one live situation and replies, once, in your first membership year; it is valued like a Live Challenge. Count it only if you send one.</li>
+            <li><strong>Archive result, €0 cautious or €30 standard:</strong> generic templates are cheap (a year of all six Simply-Docs packages costs £149), so the value lies in the time a result saves you on your own problem.</li>
           </ul>
           <h3>Membership model used</h3>
-          <p>The 2027 entry year includes one Sprint; later seats depend on availability. Founding Member and 2028 membership can be paid annually or quarterly: €300 or €400 a quarter, which comes to €1,200 or €1,600 over a full year. Extra Programmes are priced per Programme. From 2028, membership includes one Programme with a Sprint, a course and online events. Members can add up to three more at €900 each. ExecFrontline PRO is included for Founding Members, with its contents still being defined, so it carries €0 in this model.</p>
+          <p>Membership has three layers: the community every member shares, the Entry Circle of the people you joined with, and Programmes on top. The 2027 Founding Member year includes your entry Sprint and your Entry Circle. From 2028, membership includes your Entry Circle and one Programme seat each year, with its Sprint, events and course material. Extra Programmes, and in 2027 extra Sprint seats, can be added at a price to be confirmed; they are left out of this estimate. The Founding Member fee is €450 a year if you pay privately, all taxes included, and €750 a year if a business receives the invoice, excluding VAT; what you get is the same. Paid quarterly it is €150 or €250, which comes to €600 or €1,000 over a full year, so paying annually gives you one quarter free; the first year carries a 12-month commitment. The fees for 2028 are still open. The calculator starts with the proposed fees, to be decided in January 2027: €675 a year if you pay privately, all taxes included, and €1,050 a year if a business, employer or fund receives the invoice, excluding VAT. You can change the amount. Your confirmed offer uses the fee you enter, on the annual Member from 2028 basis with one Programme. PRO - Expert Services is not part of Founding Membership and is not counted in this model.</p>
           <p>Every benefit value here is an editable planning assumption. Task Force and event quantities depend on what is available. The 48-hour Challenge response is a target under validation. Other fees apply to a stated year. Member feedback on help received, time saved and outputs used will show how well these assumptions hold.</p>
         </div>
-        <p class="method-foot">Illustrative value estimate, updated 18 November 2026. This compares the estimated value of benefits with membership cost. It excludes your time, possible contract wins and other uncertain outcomes. Future membership terms and availability may change. <a href="https://www.execfrontline.com/execfrontline-answer-hub">Explore what’s included <span class="arrow-up" aria-hidden="true"></span></a></p>
+        <p class="method-foot">Illustrative value estimate, updated 27 December 2026. This compares the estimated value of benefits with membership cost. It excludes your time, possible contract wins and other uncertain outcomes. Future membership terms and availability may change. <a href="https://www.execfrontline.com/execfrontline-answer-hub">Explore what’s included <span class="arrow-up" aria-hidden="true"></span></a></p>
       </section>
     </div>
   </main>
@@ -457,7 +476,7 @@ h1, h2, h3 { color: inherit; }
   </footer>
 
   <div class="mobile-summary" id="mobile-summary" hidden>
-    <div><span>Estimated annual ROI</span><strong id="mobile-roi">—</strong></div>
+    <div><span>Value compared with cost</span><strong id="mobile-roi">—</strong></div>
     <a href="#annual-results" id="jump-results">View estimate <span aria-hidden="true">↓</span></a>
   </div>
 
@@ -483,13 +502,24 @@ h1, h2, h3 { color: inherit; }
 <script>
 (()=>{
 const MAX_MONEY = 100000;
-const EXTRA_PROGRAMME_FEE = 900; // one Programme is included in 2028 membership
-const QUARTERLY_FEE = { founding: 300, standard: 400 }; // per quarter, four quarters a year
+const EXTRA_PROGRAMME_FEE = 0; // price open; the calculator allows one Programme, so this is never charged
+const EXTRA_SPRINT_FEE = 0;    // price open; the calculator allows one Sprint, so this is never charged
+const QUARTERLY_FEE = { founding: 150, business: 250 }; // per quarter, four quarters a year; the 2028 fees are open
+const PROPOSED_2028_FEES = { member: 675, standard: 1050, custom: 1050 }; // proposed, to be decided in January 2027; starting amounts of "Your annual fee" (private incl. taxes, business excl. VAT)
 
-// Sprint belongs to 2027 entry offers; from 2028 it sits inside the Programme row.
+// Programme model: Member from 2028 and "Your confirmed offer" use the same assumptions
+// (one Programme included, counted 0 or 1). Only Founding Member 2027 (private or business) uses the Sprint row (0 or 1).
+function isFounding(state) {
+  return state.plan === "founding" || state.plan === "business";
+}
+
+function usesProgrammes(state) {
+  return !isFounding(state); // Member from 2028, and your confirmed offer on the 2028 basis
+}
+
 function isShown(id, state) {
-  if (id === "sprint") return state.plan !== "standard";
-  if (id === "programme") return state.plan === "standard";
+  if (id === "sprint") return !usesProgrammes(state);
+  if (id === "programme") return usesProgrammes(state);
   return true;
 }
 
@@ -498,8 +528,7 @@ function isAvailable(id, state) {
 }
 
 function minCount(id, state) {
-  if (id === "sprint" && state.plan === "founding") return 1;   // included and fixed in the Founding Member fee
-  if (id === "programme" && state.plan === "standard") return 1; // one Programme included in 2028 membership
+  if (id === "circle" || id === "situation") return 0;
   return 0;
 }
 
@@ -514,32 +543,35 @@ function clampCounts(state) {
 }
 
 const plans = {
-  founding: { name: "Founding Member 2027", fee: 900, detail: "Proposed · set 18 Dec 2026" },
-  standard: { name: "Member from 2028", fee: 1200, detail: "Proposed · one Programme included" },
-  custom: { name: "Your confirmed offer", fee: null, detail: "Enter the fee quoted to you" },
+  founding: { name: "Founding Member 2027, private", fee: 450, detail: "Proposed · all taxes included" },
+  business: { name: "Founding Member 2027, business", fee: 750, detail: "Proposed · excluding VAT" },
+  member: { name: "Member from 2028, private", fee: null, detail: "€675 proposed · all taxes included" },
+  standard: { name: "Member from 2028, business", fee: null, detail: "€1,050 proposed · excluding VAT" },
+  custom: { name: "Your confirmed offer", fee: null, detail: "Your fee · annual 2028 basis" },
 };
 
 const benefits = [
-  { id: "network", name: "Vetted peer network", description: "A year of access to peers across buyers, suppliers, programme teams and investors, with admission through an application and call.", unit: "year of access", limit: 1, value: 600, icon: "community" },
-  { id: "sprint", name: "Your Sprint", description: "Six 90-minute sessions working members’ cases. One Sprint is included and fixed in the Founding Member fee. From 2028, the Sprint comes within a Programme.", unit: "Sprint", limit: 1, value: 900, icon: "sprint" },
-  { id: "programme", name: "Programme", description: "A Sprint, a course and online events. One Programme is included in 2028 membership; add up to three more at €900 each. Leave its online events out of Expert sessions.", unit: "Programme", limit: 4, value: 1500, icon: "course" },
-  { id: "challenges", name: "Live Challenges", description: "A distinct live problem worked by peers. Count it when you receive usable analysis or next steps. The 48-hour peer response is a delivery target being tested.", unit: "problem worked", limit: 24, value: 150, icon: "sessions" },
-  { id: "taskforces", name: "Task Force participation", description: "Sessions building a method, tool or solution with members. Count only what you gain: learning, feedback or a usable result.", unit: "working session", limit: 24, value: 100, icon: "networking" },
-  { id: "events", name: "Expert sessions & webinars", description: "Member events, workshops or practitioner briefings outside Sprints, Programmes and Task Forces. Value a general briefing lower than an interactive specialist session.", unit: "event", limit: 24, value: 60, icon: "briefings" },
-  { id: "resources", name: "Results from the archive", description: "A checklist, method or anonymised case you use on your own, beyond work counted above. Value it by the time it saves you.", unit: "result used", limit: 24, value: 40, icon: "resources" },
-  { id: "introductions", name: "Useful peer introductions", description: "A relevant member connects you to a peer with experience of your specific problem, and you have a substantive conversation. Count each new connection once. Starts at €0: add value only for a gain beyond network access.", unit: "introduction", limit: 12, value: 0, icon: "networking" },
+  { id: "network", name: "Vetted peer network", description: "The hub of the community and the basis for every other benefit: a year with the member directory, member posts, Ask the Community and access to peers across buyers, suppliers, programme teams and investors, each admitted through an application and a call. It includes peer introductions: a relevant member connects you to a peer with experience of your specific problem, and you have a substantive conversation, including the monthly introduction between two members.", unit: "year of access", limit: 1, value: 1875, icon: "community" },
+  { id: "circle", name: "Your Entry Circle", description: "Your own private group, always with its own space in ExecFrontline: the people you joined with, up to 25, kept together for as long as you stay a member. Choose 0 or 1.", unit: "year in your Circle", limit: 1, value: 100, icon: "community" },
+  { id: "situation", name: "First live situation", description: "Optional, once at joining: send one live situation and the founder reads it and replies. After that your situations go to the room. First membership year only: choose 0 or 1.", unit: "reply", limit: 1, value: 100, icon: "target" },
+  { id: "sprint", name: "Your Sprint", description: "A room of up to 25 working members’ cases over six 90-minute sessions (four in the June Readiness edition). Your entry Sprint is included in the Founding Member fee. Choose 0 or 1.", unit: "Sprint", limit: 1, value: 900, icon: "sprint" },
+  { id: "programme", name: "Programme (Sprint, Course, Event)", description: "One subject with its Sprint, events and course material. One Programme is included: choose 0 or 1. Extra Programmes can be added at a price to be confirmed; they are not counted here. Leave its events out of Expert sessions.", unit: "Programme", limit: 1, value: 1500, icon: "course" },
+  { id: "challenges", name: "Live Challenges", description: "A distinct live problem worked by peers. Count it when you receive usable analysis or next steps. The 48-hour peer response is a delivery target being tested.", unit: "problem worked", limit: 24, value: 100, icon: "sessions" },
+  { id: "taskforces", name: "Task Force participation", description: "Groups of up to 20 members building one method, tool, course or event series. Task Forces are created during the year, also at members’ request; seats are first come, first served. Count only what you gain: learning, feedback or a usable result.", unit: "working session", limit: 24, value: 100, icon: "networking" },
+  { id: "events", name: "Expert sessions & webinars", description: "Member-led sessions, hot seats, workshops and guest sessions from the institutions, outside Sprints, Programmes and Task Forces. Value a general briefing lower than an interactive specialist session.", unit: "event", limit: 24, value: 100, icon: "briefings" },
+  { id: "resources", name: "Results from the archive", description: "A checklist, clause rewrite, method or anonymised case from a Sprint, Programme, Circle or Task Force that you use on your own, beyond work counted above. Value it by the time it saves you.", unit: "result used", limit: 24, value: 30, icon: "resources" },
 ];
 
 const presets = {
   // null: the number of Programmes is a purchase choice, so usage scenarios leave it unchanged.
-  light: { name: "Light use", counts: [1, 1, null, 1, 0, 2, 2, 2] },
-  regular: { name: "Regular use", counts: [1, 1, null, 3, 2, 4, 4, 6] },
-  high: { name: "High use", counts: [1, 1, null, 6, 4, 8, 8, 12] },
+  light: { name: "Light use", counts: [1, 1, 1, 1, null, 2, 2, 2, 2] },
+  regular: { name: "Regular use", counts: [1, 1, 1, 1, null, 3, 3, 3, 3] },
+  high: { name: "High use", counts: [1, 1, 1, 1, null, 4, 4, 4, 4] },
 };
 
 const valueSets = {
-  standard: { name: "Standard", rates: { network: 600, sprint: 900, programme: 1500, challenges: 150, taskforces: 100, events: 60, resources: 40, introductions: 0 } },
-  cautious: { name: "Cautious", rates: { network: 300, sprint: 600, programme: 900, challenges: 100, taskforces: 0, events: 30, resources: 20, introductions: 0 } },
+  cautious: { name: "Cautious", rates: { network: 1250, circle: 0, situation: 0, sprint: 600, programme: 900, challenges: 0, taskforces: 0, events: 50, resources: 0 } },
+  standard: { name: "Standard", rates: { network: 1875, circle: 100, situation: 100, sprint: 900, programme: 1500, challenges: 100, taskforces: 100, events: 100, resources: 30 } },
 };
 
 function cleanNumber(input, max, decimals = 0) {
@@ -551,9 +583,9 @@ function cleanNumber(input, max, decimals = 0) {
 
 function startingState() {
   return {
-    plan: "founding",
+    plan: "business", // the higher of the two 2027 fees, so the first result is the conservative one
     billing: "annual",
-    customFee: null,
+    fees: { ...PROPOSED_2028_FEES }, // starting amounts; the visitor can change them
     counts: Object.fromEntries(benefits.map(({ id }, index) => [id, presets.light.counts[index] ?? 1])),
     rates: { ...valueSets.cautious.rates },
   };
@@ -570,7 +602,9 @@ function restoreState(saved) {
   if (!saved || typeof saved !== "object") return startingStateChecked();
   if (Object.hasOwn(plans, saved.plan)) state.plan = saved.plan;
   if (saved.billing === "quarterly") state.billing = "quarterly";
-  if (typeof saved.customFee === "number") state.customFee = cleanNumber(saved.customFee, MAX_MONEY, 2);
+  for (const key of Object.keys(PROPOSED_2028_FEES)) {
+    if (typeof saved.fees?.[key] === "number") state.fees[key] = cleanNumber(saved.fees[key], MAX_MONEY, 2);
+  }
   for (const { id, limit } of benefits) {
     if (typeof saved.counts?.[id] === "number") state.counts[id] = cleanNumber(saved.counts[id], limit);
     if (typeof saved.rates?.[id] === "number") state.rates[id] = cleanNumber(saved.rates[id], MAX_MONEY, 2);
@@ -597,8 +631,10 @@ function selectedValueSet(state) {
 }
 
 function calculate(state) {
-  const membershipCost = state.plan === "custom" ? state.customFee : state.billing === "quarterly" ? QUARTERLY_FEE[state.plan] * 4 : plans[state.plan].fee;
-  const programmeCost = state.plan === "standard" ? Math.max(0, state.counts.programme - 1) * EXTRA_PROGRAMME_FEE : 0;
+  const membershipCost = usesProgrammes(state) ? state.fees[state.plan] : state.billing === "quarterly" ? QUARTERLY_FEE[state.plan] * 4 : plans[state.plan].fee;
+  const programmeCost = usesProgrammes(state)
+    ? Math.max(0, state.counts.programme - 1) * EXTRA_PROGRAMME_FEE
+    : Math.max(0, state.counts.sprint - 1) * EXTRA_SPRINT_FEE;
   const cost = membershipCost === null ? null : membershipCost + programmeCost;
   const amounts = Object.fromEntries(benefits.map(({ id }) => [id, (!isAvailable(id, state) ? 0 : state.counts[id]) * Math.round(state.rates[id] * 100)]));
   const value = Object.values(amounts).reduce((sum, cents) => sum + cents, 0);
@@ -620,7 +656,7 @@ const byId = (id) => document.getElementById(id);
 const query = (selector) => document.querySelector(selector);
 const euro = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const percent = new Intl.NumberFormat("en-IE", { maximumFractionDigits: 1 });
-const storageKey = "execfrontline-membership-roi-v7";
+const storageKey = "execfrontline-membership-roi-v18";
 const icons = {
   community: "⌂", sessions: "✦", briefings: "◉", course: "▤", networking: "◇",
   resources: "▧", sprint: "↗", sliders: "☷", reset: "↶", target: "◎", info: "ⓘ", close: "×",
@@ -677,7 +713,7 @@ function fillMarkup() {
       <input type="radio" name="plan" value="${key}">
       <span class="plan-card">
         <span class="plan-name">${plan.name}</span><span class="radio-mark"></span>
-        <span class="plan-price">${plan.fee === null ? "Your fee" : money(plan.fee)}${plan.fee === null ? "" : "<small> / year</small>"}</span>
+        <span class="plan-price">${plan.fee === null ? (key === "custom" ? "Your fee" : "Still open") : money(plan.fee)}${plan.fee === null ? "" : "<small> / year</small>"}</span>
         <span class="plan-detail">${plan.detail}</span>
       </span>
     </label>`).join(""));
@@ -726,7 +762,7 @@ function fillMarkup() {
 function syncInputs() {
   clampCounts(state);
   query(`[name="plan"][value="${state.plan}"]`).checked = true;
-  customFee.value = state.customFee ?? "";
+  customFee.value = state.fees[state.plan] ?? "";
   for (const { id } of benefits) {
     byId("count-" + id).value = state.counts[id];
     byId("rate-" + id).value = state.rates[id];
@@ -737,8 +773,8 @@ function updateUI() {
   clampCounts(state);
   const result = calculate(state);
   const scenario = selectedPreset(state);
-  byId("custom-fee-field").hidden = state.plan !== "custom";
-  for (const key of ["founding", "standard"]) {
+  byId("custom-fee-field").hidden = isFounding(state);
+  for (const key of ["founding", "business"]) {
     query(`[name="plan"][value="${key}"]`).nextElementSibling.querySelector(".plan-price").innerHTML = state.billing === "quarterly"
       ? money(QUARTERLY_FEE[key]) + "<small> / quarter</small>"
       : money(plans[key].fee) + "<small> / year</small>";
@@ -746,24 +782,25 @@ function updateUI() {
   for (const button of document.querySelectorAll("[data-billing]")) {
     button.setAttribute("aria-pressed", String(button.dataset.billing === state.billing));
   }
-  const quarterly = state.billing === "quarterly" && state.plan !== "custom";
+  const quarterly = state.billing === "quarterly" && isFounding(state);
   const membershipText = "Membership " + money(result.membershipCost ?? 0) + (quarterly ? " (4 × " + money(QUARTERLY_FEE[state.plan]) + ")" : "");
-  query(".roi-caption").textContent = result.programmeCost > 0 ? "Estimated value compared with membership and Programme cost" : "Estimated value compared with membership fee";
-  byId("cost-detail").hidden = !(state.plan === "standard" || quarterly);
+  query(".roi-caption").textContent = result.programmeCost > 0 ? (usesProgrammes(state) ? "Estimated value compared with membership and Programme cost" : "Estimated value compared with membership and Sprint cost") : "Estimated value compared with membership fee";
   const programmes = state.counts.programme;
-  byId("cost-detail").textContent = state.plan !== "standard"
-    ? membershipText + ", paid quarterly."
+  const extraSprint = isFounding(state) && state.counts.sprint > 1;
+  byId("cost-detail").hidden = result.cost === null || !(usesProgrammes(state) || quarterly || extraSprint);
+  byId("cost-detail").textContent = !usesProgrammes(state)
+    ? membershipText + (extraSprint ? " incl. your entry Sprint + one further Sprint seat " + money(result.programmeCost) + (quarterly ? ", membership paid quarterly." : ".") : ", paid quarterly.")
     : programmes <= 1
     ? membershipText + ", one Programme included."
     : membershipText + " incl. one Programme + " + (programmes - 1) + (programmes === 2 ? " extra Programme " : " extra Programmes ") + money(result.programmeCost);
-  byId("billing-field").hidden = state.plan === "custom";
-  byId("offer-note").textContent = state.plan === "standard"
-    ? programmes <= 1
-      ? "2028 membership " + money(result.membershipCost) + " a year, including one Programme with a Sprint, a course and online events. Add up to three more at €900 each under Plan your annual use."
-      : "2028 membership " + money(result.membershipCost) + " a year including one Programme, plus " + (programmes === 2 ? "one extra Programme at €900" : (programmes - 1) + " extra Programmes at €900 each") + ". Total annual cost " + money(result.cost) + "."
+  byId("billing-field").hidden = !isFounding(state);
+  byId("offer-note").textContent = state.plan === "member" || state.plan === "standard"
+    ? "The 2028 fee is still open. " + (state.plan === "member" ? "€675 a year is proposed if you pay privately, all taxes included." : "€1,050 a year is proposed if a business, employer or fund receives the invoice, excluding VAT.") + " It will be decided in January 2027; you can change the amount below. Membership will include your Entry Circle and one Programme with its Sprint, events and course material. Extra Programmes can be added at a price to be confirmed."
     : state.plan === "founding"
-    ? "Proposed 2027 fee. Your first year includes the entry Sprint; later seats depend on availability."
-    : "Enter the full annual cost of your offer. Count a Sprint only if that offer includes it.";
+    ? "Proposed 2027 fee if you pay privately, all taxes included. Your first year includes your entry Sprint and your Entry Circle."
+    : state.plan === "business"
+    ? "Proposed 2027 fee if a business, employer or fund receives the invoice, excluding VAT. Your first year includes your entry Sprint and your Entry Circle."
+    : "Enter your confirmed annual fee; the field starts at the €1,050 proposed for 2028 when a business pays. It is calculated on the annual Member from 2028 basis, with one Programme included.";
   byId("usage-mode").hidden = Boolean(scenario);
   const valueSet = selectedValueSet(state);
   byId("values-mode").hidden = Boolean(valueSet);
@@ -801,7 +838,7 @@ function updateUI() {
   byId("roi").textContent = formattedROI;
   byId("mobile-roi").textContent = formattedROI;
   byId("value-total").textContent = money(value);
-  byId("cost-total").textContent = cost === null ? "—" : money(cost);
+  byId("cost-total").innerHTML = cost === null ? "—" : money(cost) + (cost > 0 ? ' <small class="per-week">(' + money(Math.round(cost / 52)) + " a week)</small>" : "");
   byId("net-total").textContent = net === null ? "—" : (net > 0 ? "+" : "") + money(net).replace("-", "−");
   byId("value-bar").style.width = (value / scale * 100) + "%";
   byId("cost-bar").style.width = ((cost ?? 0) / scale * 100) + "%";
@@ -830,9 +867,10 @@ syncInputs();
 
 byId("plan-options").addEventListener("change", (event) => {
   const scenario = selectedPreset(state);
-  const wasStandard = state.plan === "standard";
+  const hadProgrammes = usesProgrammes(state);
   state.plan = event.target.value;
-  if (state.plan === "standard" && !wasStandard) state.counts.programme = 1;
+  if (usesProgrammes(state) && !hadProgrammes) state.counts.programme = 1;
+  if (!usesProgrammes(state) && hadProgrammes) state.counts.sprint = 1;
   if (scenario) applyPreset(state, scenario);
   else for (const { id } of benefits) if (!isAvailable(id, state)) state.counts[id] = 0;
   syncInputs();
@@ -846,7 +884,7 @@ byId("billing-options").addEventListener("click", (event) => {
   updateUI();
 });
 
-bindNumber(customFee, () => state.customFee, (value) => { state.customFee = value; }, MAX_MONEY, 2, true);
+bindNumber(customFee, () => state.fees[state.plan], (value) => { if (usesProgrammes(state)) state.fees[state.plan] = value; }, MAX_MONEY, 2, true);
 
 for (const { id, limit } of benefits) {
   bindNumber(byId("count-" + id), () => state.counts[id], (value) => { state.counts[id] = !isAvailable(id, state) ? 0 : value; }, limit);
